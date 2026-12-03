@@ -22,6 +22,12 @@ npm run dev        # http://localhost:5173
 npm test           # server tests: privacy, reveal, resting garden, chapters, demo
 ```
 
+Single-browser preview (no server — the real routes and game engine run in the page on sql.js, data in localStorage):
+
+```bash
+npm run build:preview   # → dist-preview/, a static folder you can host anywhere
+```
+
 On the welcome screen, **"Try it with a demo couple"** creates a sample couple (Omar & Layla) with a short
 garden history, a resting stretch, a memory in Our Story, a wrapped du'a in the gift box, and tonight's card
 already played by the "partner" — so the reveal happens the moment you play. Settings → "switch to Layla's side"
