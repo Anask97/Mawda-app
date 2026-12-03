@@ -6,6 +6,7 @@ import { Button, Icon, Petals, Sheet, Sky } from '../components/ui.jsx';
 import Garden from '../components/Garden.jsx';
 import { CHAPTER_BY_ID, CHAPTERS, GUIDANCE_BY_ID, ITEMS, ROUND_TYPES } from '../../shared/content.js';
 import { usePoll } from '../usePoll.js';
+import { TOPIC_BY_ID } from '../../shared/depth.js';
 
 export function promptText(round, c) {
   const item = ITEMS[round.items[0]];
@@ -25,6 +26,7 @@ export default function Tonight() {
   const [celebrate, setCelebrate] = useState(null);
   const prevStatus = useRef(null);
   const [justRevealed, setJustRevealed] = useState(false);
+  const [repairs, setRepairs] = useState([]);
 
   const load = useCallback(async () => {
     try {
@@ -34,6 +36,7 @@ export default function Tonight() {
       setData(d);
       if (d.celebrations?.length) setCelebrate((cur) => cur || d.celebrations[0]);
     } catch { /* offline: keep last view */ }
+    api('/repairs').then(setRepairs).catch(() => {});
   }, []);
   useEffect(() => { load(); }, [load]);
   usePoll(load, 8000);
@@ -106,6 +109,19 @@ export default function Tonight() {
           )}
         </article>
 
+        {/* A gentle invitation the other spouse chose to send — never a report about anyone. */}
+        {repairs.filter((r) => r.status === 'open').slice(0, 1).map((r) => (
+          <button key={r.id} className="invite-banner" onClick={() => go(`us/repair/${r.id}`)}>
+            <span className="envelope-mini small" aria-hidden="true"><span /></span>
+            <span><strong>{t('us.invitedTitle')}</strong><small>{t('us.invitedSub', { topic: c(TOPIC_BY_ID[r.topic]) })}</small></span>
+          </button>
+        ))}
+        {repairs.filter((r) => r.status === 'revealed' && !r.closed).slice(0, 1).map((r) => (
+          <button key={r.id} className="soft-banner gold" onClick={() => go(`us/repair/${r.id}`)}>
+            <Icon.sparkle width="18" height="18" /> {c(TOPIC_BY_ID[r.topic])} · {t('us.revealedLine')}
+          </button>
+        ))}
+
         {/* Gifts */}
         {data.giftsWaiting > 0 && (
           <button className="gift-banner" onClick={() => go('gifts')}>
@@ -151,6 +167,9 @@ export default function Tonight() {
           <button className="tile" onClick={() => go('me/rewrite')}><span className="tile-emoji">✍️</span><strong>{t('rewrite')}</strong><small>{t('rewriteSub')}</small></button>
         </div>
 
+        <button className="mirror-link" onClick={() => go('us/mirror')}>
+          <Icon.mirror width="20" height="20" /> <span>{t('us.tonightLink')}</span>
+        </button>
         <button className="support-link" onClick={() => go('support')}>{t('needSupport')}</button>
       </section>
 

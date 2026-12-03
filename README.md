@@ -67,6 +67,36 @@ These are enforced in the server, not just the UI:
   Arabic, Cormorant Garamond, Inter) — no third-party requests.
 - **Realtime**: visibility-aware polling, so the reveal appears without a refresh.
 
+## Between us — the depth layer
+
+The evening game builds closeness; **"Between us"** (`بيننا`) is for the hard moments. Built from the research
+file (Gottman, PREP, Finkel, the >100% effort effect, the "unfinished transition" in roles, muhasabah, shura, 4:35).
+No AI: matching is transparent rules, and every word a spouse sees was written by the other spouse.
+
+- **The mirror** — a private, structured reflection on one hard moment:
+  - It starts with three safety questions. These are never saved, and any "yes" stops the exercise: someone who is afraid is never asked to look for their share.
+  - Then it walks through:
+    - facts only (the "camera test");
+    - feelings and needs;
+    - the story I told myself;
+    - which of the **four horsemen** showed up *from me*, and how I move when it gets heavy (push, withdraw, attack, appease);
+    - **my part in the cycle**, and a gentle request.
+  - It ends with your cycle (from your side only), the antidote to each horseman, the >100% reminder, and **"a case like yours"**. That case is one of 13 illustrative couples drawn as a loop, with what helped them and a sourced reflection, matched by topic, horsemen and pattern.
+  - There is a quick-exit button. The mirror stays on the device unless you share part of it.
+- **A calm conversation** — invite your spouse, sharing only the sections you tick:
+  - They do their own mirror first.
+  - Both sides open together, section by section, followed by a speaker–listener + shura guide and a note on flooding (take a 20-minute break).
+  - Nothing ever says whether the other has shared.
+- **Understanding each other**:
+  - The *love menu*: five kinds of love, rate your own and guess your spouse's top two. Framed as a menu rather than a single "language", per Impett et al. 2024.
+  - *Load & roles*: who carries each visible and invisible task now, and who should. It shows the >100% effect and the topics worth a shura conversation.
+  - Both are sealed until both of you answer.
+- **Private, device-only**:
+  - A conflict-style self-reflection inspired by the four horsemen. It is not a diagnostic test.
+  - A monthly relationship pulse: the 3-item Kansas Marital Satisfaction scale, with your own trend.
+
+Server: `server/depth.js` (same privacy rule as rounds, tested in `tests/depth.test.js`). Content: `shared/depth.js`.
+
 ## Structure
 
 ```

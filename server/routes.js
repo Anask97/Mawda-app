@@ -10,6 +10,7 @@ import {
 } from './game.js';
 import { clock, validTz, dayKey } from './time.js';
 import { createDemoCouple } from './demo.js';
+import { registerDepthRoutes } from './depth.js';
 
 const INVITE_DAYS = 7;
 
@@ -249,6 +250,8 @@ export function registerRoutes(app, db) {
     setSessionCookie(res, createSession(db, other));
     return meView(q.get(db, 'SELECT * FROM users WHERE id = ?', other));
   }));
+
+  registerDepthRoutes(app, db, { auth, paired, wrap });
 
   app.use('/api', (_req, res) => res.status(404).json({ error: 'not_found' }));
 }

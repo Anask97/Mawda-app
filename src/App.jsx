@@ -16,6 +16,10 @@ import Gifts from './screens/Gifts.jsx';
 import Private, { Muhasabah, Gratitude, Rewrite } from './screens/Private.jsx';
 import Support from './screens/Support.jsx';
 import Settings from './screens/Settings.jsx';
+import Us from './screens/Us.jsx';
+import Mirror from './screens/Mirror.jsx';
+import RepairRoom from './screens/RepairRoom.jsx';
+import { Love, Load, Style, Pulse } from './screens/Insight.jsx';
 
 const LANG_KEY = 'mawadda.lang';
 const readLang = () => {
@@ -76,7 +80,7 @@ export default function App() {
 }
 
 function Main({ route }) {
-  const [r, a] = route;
+  const [r, a, b] = route;
   let page;
   let nav = true;
   switch (r) {
@@ -92,6 +96,16 @@ function Main({ route }) {
       else if (a === 'rewrite') { page = <Rewrite />; nav = false; }
       else page = <Private />;
       break;
+    case 'us':
+      nav = !a;
+      if (a === 'mirror') page = <Mirror key={b || 'new'} repairId={b ? Number(b) : null} />;
+      else if (a === 'repair') page = <RepairRoom id={Number(b)} />;
+      else if (a === 'love') page = <Love />;
+      else if (a === 'load') page = <Load />;
+      else if (a === 'style') page = <Style />;
+      else if (a === 'pulse') page = <Pulse />;
+      else page = <Us />;
+      break;
     case 'support': page = <Support />; nav = false; break;
     case 'settings': page = <Settings />; nav = false; break;
     default: page = <Tonight />;
@@ -99,7 +113,7 @@ function Main({ route }) {
   return (
     <>
       <main className={`page ${nav ? 'with-nav' : ''}`} key={route.join('/')}>{page}</main>
-      {nav && <BottomNav current={r || 'tonight'} />}
+      {nav && <BottomNav current={r === 'journey' ? 'us' : r || 'tonight'} />}
     </>
   );
 }
@@ -109,7 +123,7 @@ function BottomNav({ current }) {
   const items = [
     ['tonight', 'navTonight', Icon.moon],
     ['garden', 'navGarden', Icon.tree],
-    ['journey', 'navJourney', Icon.path],
+    ['us', 'navUs', Icon.mirror],
     ['story', 'navStory', Icon.book],
     ['me', 'navMe', Icon.leaf],
   ];

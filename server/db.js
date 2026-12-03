@@ -98,6 +98,35 @@ CREATE TABLE IF NOT EXISTS seen (
 );
 CREATE INDEX IF NOT EXISTS idx_rounds_couple ON rounds(couple_id, day_key);
 CREATE INDEX IF NOT EXISTS idx_gifts_to ON gifts(to_user, deliver_at);
+CREATE TABLE IF NOT EXISTS repairs (
+  id         INTEGER PRIMARY KEY,
+  couple_id  INTEGER NOT NULL REFERENCES couples(id) ON DELETE CASCADE,
+  opener_id  INTEGER NOT NULL,
+  topic      TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  closed_at  INTEGER
+);
+CREATE TABLE IF NOT EXISTS repair_shares (
+  repair_id  INTEGER NOT NULL REFERENCES repairs(id) ON DELETE CASCADE,
+  user_id    INTEGER NOT NULL,
+  payload    TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (repair_id, user_id)
+);
+CREATE TABLE IF NOT EXISTS exercises (
+  id          INTEGER PRIMARY KEY,
+  couple_id   INTEGER NOT NULL REFERENCES couples(id) ON DELETE CASCADE,
+  kind        TEXT NOT NULL,
+  created_at  INTEGER NOT NULL,
+  revealed_at INTEGER
+);
+CREATE TABLE IF NOT EXISTS exercise_entries (
+  exercise_id INTEGER NOT NULL REFERENCES exercises(id) ON DELETE CASCADE,
+  user_id     INTEGER NOT NULL,
+  payload     TEXT NOT NULL,
+  created_at  INTEGER NOT NULL,
+  PRIMARY KEY (exercise_id, user_id)
+);
 `;
 
 export function openDb(file = ':memory:') {

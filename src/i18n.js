@@ -1,3 +1,5 @@
+import { DEPTH_STR } from './i18n-depth.js';
+
 // UI strings. Same template tokens as the content bank:
 // {pn} partner name, {un} my name, {u:m|f} my gender, {p:m|f} partner's gender,
 // plus {var} for runtime values passed to t().
@@ -546,3 +548,6 @@ export const STR = {
     pairedWith: 'With: {pn}',
   },
 };
+
+Object.assign(STR.ar, DEPTH_STR.ar);
+Object.assign(STR.en, DEPTH_STR.en);

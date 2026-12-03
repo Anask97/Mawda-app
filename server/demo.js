@@ -30,6 +30,11 @@ const T = {
     herA: { ar: 'حين تُحضر لي الشاي دون أن أطلب، وتتذكر كيف أحبه بالضبط.', en: 'When you bring me tea without asking — and remember exactly how I like it.' },
     herG: { ar: 'حين أنتظره بالعشاء دافئاً مهما تأخر.', en: 'When I keep dinner warm for him, however late he gets home.' },
   },
+  repair: {
+    facts: { ar: 'أمس بعد العشاء جلسنا ساعة، كلٌّ منا على هاتفه. قلتُ: «أنت دائماً على الهاتف»، فقلتَ: «وأنتِ أيضاً»، ثم صمتنا.', en: 'Last night after dinner we sat for an hour, each on our phone. I said "You\'re always on your phone", you said "So are you", and then we went quiet.' },
+    part: { ar: 'بدأتُ بـ«أنت دائماً» بدل أن أقول إنني أشتاق إليك.', en: 'I started with "you always" instead of saying that I miss you.' },
+    ask: { ar: 'أشعر بالوحدة في المساء أحياناً، وأحتاج نصف ساعةٍ لنا بلا هواتف بعد العشاء.', en: 'I sometimes feel lonely in the evenings, and I need half an hour just for us — phones away — after dinner.' },
+  },
   dua: {
     ar: 'اللهم احفظه بعينك التي لا تنام، واجعل تعبه في ميزان حسناته، وارزقه راحة البال 🤍',
     en: 'O Allah, protect him with Your eye that never sleeps, count every tiring day among his good deeds, and grant him peace of heart 🤍',
@@ -100,6 +105,20 @@ export function createDemoCouple(db, { lang = 'ar', tz = 'UTC' } = {}) {
     // A du'a she wrote for him, waiting wrapped in the gift box.
     q.run(db, `INSERT INTO gifts (couple_id, from_user, to_user, kind, text, deliver_at, created_at) VALUES (?,?,?,?,?,?,?)`,
       cid, her, me, 'dua', L(T.dua), now - 60000, now - 3600000);
+
+    // Between us: she chose to invite him to a calm conversation, and answered two exercises.
+    const rid = Number(q.run(db, 'INSERT INTO repairs (couple_id, opener_id, topic, created_at) VALUES (?,?,?,?)', cid, her, 'phone', now - 5400000).lastInsertRowid);
+    q.run(db, 'INSERT INTO repair_shares (repair_id, user_id, payload, created_at) VALUES (?,?,?,?)', rid, her, JSON.stringify({
+      facts: L(T.repair.facts), feelings: ['lonely', 'unseen'], needs: ['close', 'priority'], part: L(T.repair.part), ask: L(T.repair.ask),
+    }), now - 5400000);
+    const herExercise = (kind, payload) => {
+      const ex = Number(q.run(db, 'INSERT INTO exercises (couple_id, kind, created_at) VALUES (?,?,?)', cid, kind, now - 86400000).lastInsertRowid);
+      q.run(db, 'INSERT INTO exercise_entries (exercise_id, user_id, payload, created_at) VALUES (?,?,?,?)', ex, her, JSON.stringify(payload), now - 86400000);
+    };
+    herExercise('love', { mine: { words: 4, time: 5, gifts: 2, help: 4, close: 3 }, guess: ['help', 'words'] });
+    const load = { earn: 'them', bills: 'them', cook: 'me', clean: 'me', shop: 'both', kids: 'na', plan: 'me', notice: 'me', family: 'me', worry: 'them', school: 'na', mood: 'me', restraint: 'both', faith: 'both' };
+    const ideal = Object.fromEntries(Object.entries(load).filter(([, v]) => v !== 'na').map(([k]) => [k, ['cook', 'family'].includes(k) ? 'me' : 'both']));
+    herExercise('load', { now: load, ideal });
 
     return { meId: me, partnerId: her, coupleId: cid };
   });
